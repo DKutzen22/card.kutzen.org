@@ -5,17 +5,29 @@ export interface ContactLink {
   category: 'primary' | 'academic' | 'social';
 }
 
+export interface VCardSocialProfile {
+  type: string;
+  url: string;
+}
+
 export interface VCardProfile {
+  uid: string;
   firstName: string;
   lastName: string;
   fullName: string;
   title: string;
+  role?: string;
   organization: string;
   city?: string;
   region?: string;
+  country?: string;
   email: string;
   phone?: string;
   website: string;
+  cvUrl?: string;
+  resumeUrl?: string;
+  socialProfiles?: VCardSocialProfile[];
+  categories?: string[];
   photoPath?: string;
   note?: string;
 }
@@ -29,21 +41,39 @@ export interface CardProfile extends VCardProfile {
 }
 
 export const PUBLIC_PROFILE: CardProfile = {
+  uid: 'https://card.kutzen.org/kutzen.vcf',
   firstName: 'Dalton',
   lastName: 'Kutzen',
   fullName: 'Dalton Kutzen',
   title: 'Molecular Biology & Bioinformatics',
+  role: 'Bioinformatics Researcher',
   organization: 'Brigham Young University',
   city: 'Provo',
   region: 'UT',
+  country: 'United States',
   locationLabel: 'Provo, UT',
   tagline: 'A study in biology, code, and curiosity.',
   email: 'dalton@kutzen.org',
   website: 'https://www.kutzen.org',
+  cvUrl: 'https://cv.kutzen.org',
+  resumeUrl: 'https://cv.kutzen.org/resume',
   photoPath: 'src/assets/headshot.jpg',
   publicVcfPath: '/kutzen.vcf',
   publicVcfUrl: 'https://card.kutzen.org/kutzen.vcf',
-  note: 'Website: https://www.kutzen.org | CV: https://cv.kutzen.org',
+  categories: ['Bioinformatics', 'Molecular Biology', 'Research'],
+  socialProfiles: [
+    { type: 'github', url: 'https://github.com/dkutzen22' },
+    { type: 'linkedin', url: 'https://linkedin.com/in/daltonkutzen' },
+    { type: 'orcid', url: 'https://orcid.org/0009-0009-2643-8127' },
+    { type: 'google-scholar', url: 'https://scholar.google.com/citations?user=CIkLbu4AAAAJ' },
+  ],
+  note: [
+    'A study in biology, code, and curiosity.',
+    'Website: https://www.kutzen.org',
+    'Résumé: https://cv.kutzen.org/resume',
+    'CV: https://cv.kutzen.org',
+    'ORCID: 0009-0009-2643-8127',
+  ].join('\n'),
   links: [
     {
       label: 'Email',
@@ -114,16 +144,23 @@ export function getPrivateVCardConfig(): PrivateVCardConfig | null {
   return {
     slug: rawSlug,
     profile: {
+      uid: `https://card.kutzen.org/${rawSlug}.vcf`,
       firstName: PUBLIC_PROFILE.firstName,
       lastName: PUBLIC_PROFILE.lastName,
       fullName: PUBLIC_PROFILE.fullName,
       title: PUBLIC_PROFILE.title,
+      role: PUBLIC_PROFILE.role,
       organization: PUBLIC_PROFILE.organization,
       city: PUBLIC_PROFILE.city,
       region: PUBLIC_PROFILE.region,
+      country: PUBLIC_PROFILE.country,
       email,
       phone,
       website: PUBLIC_PROFILE.website,
+      cvUrl: PUBLIC_PROFILE.cvUrl,
+      resumeUrl: PUBLIC_PROFILE.resumeUrl,
+      socialProfiles: PUBLIC_PROFILE.socialProfiles,
+      categories: PUBLIC_PROFILE.categories,
       photoPath: PUBLIC_PROFILE.photoPath,
       note,
     },

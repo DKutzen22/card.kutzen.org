@@ -51,24 +51,45 @@ export function serializeVCard(profile: VCardProfile): string {
   const lines: string[] = [
     'BEGIN:VCARD',
     'VERSION:3.0',
+    'PRODID:-//card.kutzen.org//vCard 3.0//EN',
+    `UID:${escapeVCardValue(profile.uid)}`,
     `FN:${escapeVCardValue(profile.fullName)}`,
     `N:${escapeVCardValue(profile.lastName)};${escapeVCardValue(profile.firstName)};;;`,
     `ORG:${escapeVCardValue(profile.organization)}`,
     `TITLE:${escapeVCardValue(profile.title)}`,
-    `EMAIL;TYPE=INTERNET,PREF:${escapeVCardValue(profile.email)}`,
   ];
+
+  if (profile.role) {
+    lines.push(`ROLE:${escapeVCardValue(profile.role)}`);
+  }
+
+  lines.push(`EMAIL;TYPE=INTERNET,PREF:${escapeVCardValue(profile.email)}`);
 
   if (profile.phone) {
     lines.push(`TEL;TYPE=CELL,VOICE:${escapeVCardValue(profile.phone)}`);
   }
 
-  if (profile.city || profile.region) {
+  if (profile.city || profile.region || profile.country) {
     lines.push(
-      `ADR;TYPE=WORK:;;;${escapeVCardValue(profile.city ?? '')};${escapeVCardValue(profile.region ?? '')};;`
+      `ADR;TYPE=WORK:;;;${escapeVCardValue(profile.city ?? '')};${escapeVCardValue(profile.region ?? '')};;${escapeVCardValue(profile.country ?? '')}`
     );
   }
 
-  lines.push(`URL:${escapeVCardValue(profile.website)}`);
+  lines.push(`URL;TYPE=WORK:${profile.website}`);
+  if (profile.resumeUrl) {
+    lines.push(`URL;TYPE=Resume:${profile.resumeUrl}`);
+  }
+  if (profile.cvUrl) {
+    lines.push(`URL;TYPE=CV:${profile.cvUrl}`);
+  }
+
+  for (const social of profile.socialProfiles ?? []) {
+    lines.push(`X-SOCIALPROFILE;TYPE=${social.type}:${social.url}`);
+  }
+
+  if (profile.categories?.length) {
+    lines.push(`CATEGORIES:${profile.categories.map(escapeVCardValue).join(',')}`);
+  }
 
   if (profile.photoPath) {
     const absPath = path.resolve(process.cwd(), profile.photoPath);
