@@ -52,7 +52,7 @@ export const PUBLIC_PROFILE: CardProfile = {
   region: 'UT',
   country: 'United States',
   locationLabel: 'Provo, UT',
-  tagline: 'A study in biology, code, and curiosity.',
+  tagline: 'Computational biology, reproducible pipelines, and systems automation—supporting life sciences research and IT at BYU.',
   email: 'dalton@kutzen.org',
   website: 'https://www.kutzen.org',
   cvUrl: 'https://cv.kutzen.org',
@@ -68,7 +68,7 @@ export const PUBLIC_PROFILE: CardProfile = {
     { type: 'google-scholar', url: 'https://scholar.google.com/citations?user=CIkLbu4AAAAJ' },
   ],
   note: [
-    'A study in biology, code, and curiosity.',
+    'Computational biology, reproducible pipelines, and systems automation—supporting life sciences research and IT at BYU.',
     'Website: https://www.kutzen.org',
     'Résumé: https://cv.kutzen.org/resume',
     'CV: https://cv.kutzen.org',

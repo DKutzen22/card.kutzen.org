@@ -112,11 +112,6 @@ const secondaryLinks = PUBLIC_PROFILE.links.filter((l) => l.category !== 'primar
             ))}
           </ul>
         </section>
-
-        <footer class="card-footer">
-          <span>Zero-JS · OSINT-minimized</span>
-          <a href={PUBLIC_PROFILE.publicVcfPath}>kutzen.vcf</a>
-        </footer>
       </article>
     </main>
   </body>
@@ -338,7 +333,7 @@ const secondaryLinks = PUBLIC_PROFILE.links.filter((l) => l.category !== 'primar
   }
 
   .social-section {
-    margin-bottom: 1.1rem;
+    margin-bottom: 0;
   }
 
   .social-grid {
@@ -384,16 +379,5 @@ const secondaryLinks = PUBLIC_PROFILE.links.filter((l) => l.category !== 'primar
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .card-footer {
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--border-subtle);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--text-muted);
   }
 </style>
