@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DK">
+  <rect width="64" height="64" rx="14" fill="#375a7f" />
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#00bc8c" stroke-width="2" opacity="0.65" />
+  <text
+    x="32"
+    y="41"
+    text-anchor="middle"
+    font-family="Raleway, system-ui, -apple-system, sans-serif"
+    font-size="25"
+    font-weight="600"
+    letter-spacing="1"
+    fill="#ffffff"
+  >DK</text>
+</svg>

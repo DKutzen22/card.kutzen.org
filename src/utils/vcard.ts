@@ -1,0 +1,83 @@
+import type { VCardProfile } from '../data/profile';
+
+/**
+ * Escape special characters per RFC 6350 / vCard 3.0.
+ */
+export function escapeVCardValue(value: string): string {
+  return value
+    .replace(/\\/g, '\\\\')
+    .replace(/\r\n|\r|\n/g, '\\n')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,');
+}
+
+/**
+ * Fold a vCard content line to 75 UTF-8 octets per RFC 6350 §3.2.
+ */
+function foldVCardLine(line: string): string {
+  const encoder = new TextEncoder();
+  if (encoder.encode(line).length <= 75) {
+    return line;
+  }
+
+  const chunks: string[] = [];
+  let current = '';
+  let maxBytes = 75;
+
+  for (const ch of line) {
+    const candidate = current + ch;
+    if (encoder.encode(candidate).length > maxBytes) {
+      chunks.push(current);
+      current = ` ${ch}`;
+      maxBytes = 75;
+    } else {
+      current = candidate;
+    }
+  }
+
+  if (current) {
+    chunks.push(current);
+  }
+
+  return chunks.join('\r\n');
+}
+
+/**
+ * Serialize a VCardProfile into an RFC-compliant vCard 3.0 payload with CRLF line endings.
+ */
+export function serializeVCard(profile: VCardProfile): string {
+  const lines: string[] = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    `FN:${escapeVCardValue(profile.fullName)}`,
+    `N:${escapeVCardValue(profile.lastName)};${escapeVCardValue(profile.firstName)};;;`,
+    `ORG:${escapeVCardValue(profile.organization)}`,
+    `TITLE:${escapeVCardValue(profile.title)}`,
+    `EMAIL;TYPE=INTERNET,PREF:${escapeVCardValue(profile.email)}`,
+  ];
+
+  if (profile.phone) {
+    lines.push(`TEL;TYPE=CELL,VOICE:${escapeVCardValue(profile.phone)}`);
+  }
+
+  if (profile.city || profile.region) {
+    lines.push(
+      `ADR;TYPE=WORK:;;;${escapeVCardValue(profile.city ?? '')};${escapeVCardValue(profile.region ?? '')};;`
+    );
+  }
+
+  lines.push(`URL:${escapeVCardValue(profile.website)}`);
+
+  if (profile.photoUrl) {
+    lines.push(`PHOTO;VALUE=URI;TYPE=JPEG:${profile.photoUrl}`);
+  }
+
+  if (profile.note) {
+    lines.push(`NOTE:${escapeVCardValue(profile.note)}`);
+  }
+
+  lines.push(`REV:${new Date().toISOString()}`);
+  lines.push('END:VCARD');
+
+  return `${lines.map(foldVCardLine).join('\r\n')}\r\n`;
+}
