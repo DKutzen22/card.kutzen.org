@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { VCardProfile } from '../data/profile';
 
 /**
@@ -68,8 +70,12 @@ export function serializeVCard(profile: VCardProfile): string {
 
   lines.push(`URL:${escapeVCardValue(profile.website)}`);
 
-  if (profile.photoUrl) {
-    lines.push(`PHOTO;VALUE=URI;TYPE=JPEG:${profile.photoUrl}`);
+  if (profile.photoPath) {
+    const absPath = path.resolve(process.cwd(), profile.photoPath);
+    if (fs.existsSync(absPath)) {
+      const b64 = fs.readFileSync(absPath).toString('base64');
+      lines.push(`PHOTO;ENCODING=b;TYPE=JPEG:${b64}`);
+    }
   }
 
   if (profile.note) {

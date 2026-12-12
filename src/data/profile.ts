@@ -16,7 +16,7 @@ export interface VCardProfile {
   email: string;
   phone?: string;
   website: string;
-  photoUrl?: string;
+  photoPath?: string;
   note?: string;
 }
 
@@ -40,7 +40,7 @@ export const PUBLIC_PROFILE: CardProfile = {
   tagline: 'A study in biology, code, and curiosity.',
   email: 'dalton@kutzen.org',
   website: 'https://www.kutzen.org',
-  photoUrl: 'https://kutzen.org/assets/images/headshot_1.jpg',
+  photoPath: 'src/assets/headshot.jpg',
   publicVcfPath: '/kutzen.vcf',
   publicVcfUrl: 'https://card.kutzen.org/kutzen.vcf',
   note: 'Website: https://www.kutzen.org | CV: https://cv.kutzen.org',
@@ -124,7 +124,7 @@ export function getPrivateVCardConfig(): PrivateVCardConfig | null {
       email,
       phone,
       website: PUBLIC_PROFILE.website,
-      photoUrl: PUBLIC_PROFILE.photoUrl,
+      photoPath: PUBLIC_PROFILE.photoPath,
       note,
     },
   };
