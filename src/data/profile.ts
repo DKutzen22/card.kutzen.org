@@ -126,7 +126,7 @@ export const PUBLIC_PROFILE: CardProfile = {
   ],
 };
 
-const PRIVATE_SLUG_RE = /^[a-zA-Z0-9_-]{8,}$/;
+const PRIVATE_SLUG_RE = /^[a-zA-Z0-9_-]{16,}$/;
 
 export interface PrivateVCardConfig {
   slug: string;

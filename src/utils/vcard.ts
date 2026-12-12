@@ -75,16 +75,16 @@ export function serializeVCard(profile: VCardProfile): string {
     );
   }
 
-  lines.push(`URL;TYPE=WORK:${profile.website}`);
+  lines.push(`URL;TYPE=WORK:${escapeVCardValue(profile.website)}`);
   if (profile.resumeUrl) {
-    lines.push(`URL;TYPE=Resume:${profile.resumeUrl}`);
+    lines.push(`URL;TYPE=Resume:${escapeVCardValue(profile.resumeUrl)}`);
   }
   if (profile.cvUrl) {
-    lines.push(`URL;TYPE=CV:${profile.cvUrl}`);
+    lines.push(`URL;TYPE=CV:${escapeVCardValue(profile.cvUrl)}`);
   }
 
   for (const social of profile.socialProfiles ?? []) {
-    lines.push(`X-SOCIALPROFILE;TYPE=${social.type}:${social.url}`);
+    lines.push(`X-SOCIALPROFILE;TYPE=${escapeVCardValue(social.type)}:${escapeVCardValue(social.url)}`);
   }
 
   if (profile.categories?.length) {
