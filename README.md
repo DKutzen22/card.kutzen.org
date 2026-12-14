@@ -49,3 +49,8 @@ Pushes to `main` deploy automatically via `.github/workflows/deploy.yml` to the 
 
 - **Required:** `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
 - **Optional (private `.vcf`):** `PRIVATE_VCARD_SLUG`, `PRIVATE_VCARD_PHONE`, `PRIVATE_VCARD_EMAIL`, `PRIVATE_VCARD_NOTE`
+
+
+## License
+
+Source code in this repository is licensed under the [MIT License](LICENSE). The crest logo (`public/logo-dark.svg`) and personal headshot (`src/assets/headshot.jpg`) are © 2026 Dalton Kutzen, all rights reserved, and are excluded from the MIT License. See [kutzen.org/license.html](https://www.kutzen.org/license.html).
